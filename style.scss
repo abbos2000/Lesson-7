@@ -1,0 +1,182 @@
+* {
+   margin: 0px;
+   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+@for $i from 1 through 100 {
+   .w-#{$i} {
+      width: $i * 10px;
+   }
+
+   .p-#{$i} {
+      padding: $i * 10px;
+   }
+
+   .h-#{$i} {
+      height: $i * 10px;
+   }
+
+   .g-#{$i} {
+      gap: $i * 10px;
+   }
+
+   .fs-#{$i} {
+      font-size: $i * 10px;
+   }
+
+   .m-#{$i} {
+      margin: $i * 10px;
+   }
+
+   .mt-#{$i} {
+      margin-top: $i * 10px;
+   }
+
+   .mb-#{$i} {
+      margin-bottom: $i * 10px;
+   }
+
+   .mr-#{$i} {
+      margin-right: $i * 10px;
+   }
+
+   .ml-#{$i} {
+      margin-left: $i * 10px;
+   }
+
+   .radius-#{$i} {
+      border-radius: $i * 10px;
+   }
+
+   .border-#{$i} {
+      border: $i * 10px;
+   }
+}
+
+$displays: flex, block, inline, grid, none;
+$justifies: center, start, end, space-between, space-around, space-evenly;
+$aligns: center, end, start;
+
+@each $display in $displays {
+   .#{$display} {
+      display: $display;
+   }
+}
+
+@each $align in $aligns {
+   .#{$align} {
+      align-items: $align;
+   }
+}
+
+@each $justify in $justifies {
+   .#{$justify} {
+      justify-content: $justify;
+   }
+}
+
+$colors: (
+   srx: red,
+   kabut: blue,
+   sabz: green,
+   zard: yellow,
+   siyo: black,
+   safed: white,
+);
+
+@each $key, $value in $colors {
+   .text-#{$key} {
+      color: $value;
+   }
+
+   .bg-#{$key} {
+      background-color: $value;
+   }
+}
+
+@mixin btn ($wi, $bg, $c, $br) {
+   border-radius: $br;
+   padding: 10px;
+   width: $wi;
+   padding: 10px;
+   border: none;
+   color: $c;
+   padding: 10px;
+   background: $bg;
+}
+
+@mixin inp ($wi, $bg, $c, $br) {
+   border-radius: $br;
+   padding: 10px;
+   border: none;
+   width: $wi;
+   padding: 10px;
+   color: $c;
+   padding: 10px;
+   background: $bg;
+}
+
+.bt {
+   @include btn(150px, orange, black, 10px)
+}
+
+.bt1 {
+   @include btn(150px, white, orange, 10px)
+}
+
+.bt3 {
+   @include btn(350px, orange, white, 10px)
+}
+
+.box {
+   background-image: url(./image.png);
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: 100%;
+   height: 100vh;
+}
+
+.box1 {
+   background-image: url(./image\ copy.png);
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: 100%;
+   height: 80vh;
+}
+
+.box2 {
+   background-image: url(./bf8a40060807c258cf8e59f06ca2bac424b8729c.jpg);
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: 100%;
+   height: 200vh;
+   filter: brightness(90%);
+}
+
+.box3 {
+   background-image: url(./01fa1a4147a033c00196c7d2c2877b9512e67509.jpg);
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: 100%;
+   height: 100vh;
+}
+
+.box4 {
+   background-image: url(./7307fe493664d5f79db95077465ecd723d6175bf.jpg);
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: 100%;
+   height: 100vh;
+}
+
+.inp1 {
+   @include inp(300px, white, black, 5px)
+}
+
+.inp2 {
+   @include inp(300px, white, black, 5px)
+}
+
+.inp3 {
+   @include inp(300px, white, black, 5px)
+}
